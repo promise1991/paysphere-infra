@@ -1,0 +1,6 @@
+# EKS public endpoint required for 【entity-GitHub¦canonical_name=GitHub】-hosted runners and operator kubectl.
+# Access is IAM-authenticated via access entries; private endpoint also enabled.
+AWS-0040
+AWS-0041
+# Node security group egress managed by EKS module; nodes in private subnets behind NAT.
+AWS-0104
