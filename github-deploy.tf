@@ -11,12 +11,12 @@ resource "aws_iam_role" "github_deploy" {
       Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }
       Action    = "sts:AssumeRoleWithWebIdentity"
       Condition = {
-        StringEquals = {
+        StringLike = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           "token.actions.githubusercontent.com:sub" = [
-            "repo:promise1991/paysphere:ref:refs/heads/production",
-            "repo:promise1991/paysphere:ref:refs/heads/main",
-            "repo:promise1991/paysphere-infra:ref:refs/heads/main"
+            "repo:promise1991*/paysphere*:ref:refs/heads/production",
+            "repo:promise1991*/paysphere*:ref:refs/heads/main",
+            "repo:promise1991*/paysphere-infra*:ref:refs/heads/main"
           ]
         }
       }

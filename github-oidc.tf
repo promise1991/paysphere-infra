@@ -10,9 +10,9 @@ resource "aws_iam_role" "github_plan" {
       Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }
       Action    = "sts:AssumeRoleWithWebIdentity"
       Condition = {
-        StringEquals = {
+        StringLike = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:promise1991/paysphere-infra:pull_request"
+          "token.actions.githubusercontent.com:sub" = "repo:promise1991*/paysphere-infra*:pull_request"
         }
       }
     }]
