@@ -4,6 +4,14 @@ resource "aws_s3_bucket" "velero" {
   bucket        = "paysphere-velero-${data.aws_caller_identity.current.account_id}"
   force_destroy = true
 }
+resource "aws_kms_key" "velero" {
+  description         = "PaySphere Velero backups"
+  enable_key_rotation = true
+}
+resource "aws_kms_alias" "velero" {
+  name          = "alias/paysphere-velero"
+  target_key_id = aws_kms_key.velero.key_id
+}
 resource "aws_s3_bucket_versioning" "velero" {
   bucket = aws_s3_bucket.velero.id
   versioning_configuration { status = "Enabled" }
@@ -11,7 +19,11 @@ resource "aws_s3_bucket_versioning" "velero" {
 resource "aws_s3_bucket_server_side_encryption_configuration" "velero" {
   bucket = aws_s3_bucket.velero.id
   rule {
-    apply_server_side_encryption_by_default { sse_algorithm = "AES256" }
+    apply_server_side_encryption_by_default {
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.velero.arn
+    }
+    bucket_key_enabled = true
   }
 }
 resource "aws_s3_bucket_public_access_block" "velero" {
@@ -63,6 +75,10 @@ data "aws_iam_policy_document" "velero" {
   statement {
     actions   = ["s3:ListBucket"]
     resources = [aws_s3_bucket.velero.arn]
+  }
+  statement {
+    actions   = ["kms:Encrypt", "kms:Decrypt", "kms:GenerateDataKey", "kms:DescribeKey"]
+    resources = [aws_kms_key.velero.arn]
   }
   statement {
     actions   = ["ec2:DescribeVolumes", "ec2:DescribeSnapshots", "ec2:CreateTags", "ec2:CreateVolume", "ec2:CreateSnapshot", "ec2:DeleteSnapshot"]
