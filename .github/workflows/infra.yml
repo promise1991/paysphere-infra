@@ -29,6 +29,7 @@ jobs:
         with:
           scan-type: config
           scan-ref: .
+          skip-dirs: .terraform
           severity: HIGH,CRITICAL
           exit-code: '1'
       - name: Terraform plan
