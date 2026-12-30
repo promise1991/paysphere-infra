@@ -3,7 +3,7 @@ module "eks" {
   version = "~> 20.0"
 
   cluster_name    = var.cluster_name
-  cluster_version = "1.31"
+  cluster_version = "1.33"
 
   cluster_endpoint_public_access = true
   enable_irsa                    = true
@@ -15,11 +15,13 @@ module "eks" {
     coredns    = {}
     kube-proxy = {}
     vpc-cni    = {}
+    aws-ebs-csi-driver = {
+      service_account_role_arn = aws_iam_role.ebs_csi.arn
+    }
   }
 
   eks_managed_node_groups = {
     default = {
-      ami_type       = "AL2023_x86_64_STANDARD"
       ami_type       = "AL2023_x86_64_STANDARD"
       instance_types = ["t3.medium"]
       capacity_type  = "ON_DEMAND"
