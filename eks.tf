@@ -30,7 +30,7 @@ module "eks" {
   }
 
   enable_cluster_creator_admin_permissions = true
-  node_security_group_tags = { "karpenter.sh/discovery" = var.cluster_name }
+  node_security_group_tags                 = { "karpenter.sh/discovery" = var.cluster_name }
 }
 
 output "cluster_name" { value = module.eks.cluster_name }
