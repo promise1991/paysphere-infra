@@ -12,7 +12,7 @@ resource "aws_iam_role" "github_plan" {
       Condition = {
         StringLike = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:promise1991*/paysphere-infra*:pull_request"
+          "token.actions.githubusercontent.com:sub" = ["repo:promise1991*/paysphere-infra*:pull_request", "repo:promise1991*/paysphere-infra*:ref:refs/heads/main"]
         }
       }
     }]
